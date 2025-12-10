@@ -1,0 +1,332 @@
+[gd_scene load_steps=8 format=3 uid="uid://dqrrtp477o1rd"]
+
+[ext_resource type="Script" uid="uid://ccxxpbu6n218c" path="res://Scripts/GameManager.gd" id="1_ysmy8"]
+[ext_resource type="PackedScene" uid="uid://c8cyp6gjnqf0u" path="res://Scenes/table.tscn" id="3_fnw00"]
+[ext_resource type="PackedScene" uid="uid://7sfhapuwqai1" path="res://Scenes/mainPlayer.tscn" id="3_o8d2y"]
+
+[sub_resource type="Animation" id="Animation_eevdi"]
+resource_name = "Player"
+step = 30.0
+
+[sub_resource type="Animation" id="Animation_8o3kp"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Player1cam:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-111.42344, 78.594536, 62.97773)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Player1cam:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, -1.1052123, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Player2cam:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(131.69061, 79.57854, -39.991936)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Player2cam:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 1.9932531, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_codwr"]
+resource_name = "cam_spin"
+length = 4.0
+step = 30.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Player1cam:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.0001, 0.5407109, 1.13257, 1.7390431, 2.367437, 3.0104444),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-111.42344, 78.594536, 62.97773), Vector3(-111.42344, 78.594536, 62.97773), Vector3(5.9584656, 78.594536, 119.53281), Vector3(129.04486, 78.594536, 75.78301), Vector3(151.17308, 78.594536, 24.263313), Vector3(98.6398, 78.594536, -96.17903), Vector3(14.82, 70, -71.048)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Player1cam:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5626316, 1.13257, 1.7390431, 2.3674366, 3.0031374),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, -1.1052123, 0), Vector3(0, -0.00897104, 0), Vector3(0, 0.9050578, 0), Vector3(0, 1.394675, 0), Vector3(0, 2.2108958, 0), Vector3(0, 3.1068084, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Player2cam:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.5542789, 1.1325701, 1.739043, 2.3674366, 3.0104444),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(130.40955, 79.57854, -57.56127), Vector3(16.318893, 79.57854, -115.19455), Vector3(-99.677704, 79.57854, -78.62692), Vector3(-132.47556, 79.57854, -9.261776), Vector3(-107.01426, 79.57854, 82.282776), Vector3(8.684, 70, 82.283)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Player2cam:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.5542787, 1.1325703, 1.7317363, 2.3601298, 3.0104442),
+"transitions": PackedFloat32Array(1, 1, 1.0000005, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 1.9932531, 0), Vector3(0, 3.0724947, 0), Vector3(0, 3.7350047, 0), Vector3(0, 4.29351, 0), Vector3(0, 4.9916415, 0), Vector3(0, 6.270968, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_0ng7q"]
+_data = {
+&"Player": SubResource("Animation_eevdi"),
+&"RESET": SubResource("Animation_8o3kp"),
+&"cam_spin": SubResource("Animation_codwr")
+}
+
+[node name="Main3D" type="Node3D"]
+script = ExtResource("1_ysmy8")
+metadata/_edit_horizontal_guides_ = [328.0, 591.0, 534.0]
+metadata/_edit_vertical_guides_ = [576.0, 1152.0]
+
+[node name="Player2cam" type="Camera3D" parent="."]
+transform = Transform3D(-0.41000253, 0, 0.9120845, 0, 1, 0, -0.9120845, 0, -0.41000253, 131.69061, 79.57854, -39.991936)
+
+[node name="Player1cam" type="Camera3D" parent="."]
+transform = Transform3D(0.4489447, 0, -0.89355946, 0, 1, 0, 0.89355946, 0, 0.4489447, -111.42344, 78.594536, 62.97773)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_0ng7q")
+}
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="GameUI" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="GestureContainer" type="Control" parent="CanvasLayer/GameUI"]
+custom_minimum_size = Vector2(500, 500)
+layout_mode = 1
+anchors_preset = 0
+offset_left = 403.0
+offset_top = 152.00002
+offset_right = 903.0
+offset_bottom = 652.0
+scale = Vector2(0.7, 0.7)
+
+[node name="HoverLabel" type="Label" parent="CanvasLayer/GameUI/GestureContainer"]
+layout_mode = 0
+offset_left = -318.0
+offset_top = -44.0
+offset_right = -278.0
+offset_bottom = -21.0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ResultLabel" type="Label" parent="CanvasLayer/GameUI"]
+layout_mode = 0
+offset_left = 422.0
+offset_top = 597.0
+offset_right = 735.0
+offset_bottom = 637.0
+theme_override_font_sizes/font_size = 24
+text = "YOU WIN, paper beats rock"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="P1ScoreLabel" type="Label" parent="CanvasLayer/GameUI"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 593.0
+offset_right = 84.0
+offset_bottom = 633.0
+text = "Player 1: 4"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="P2ScoreLabel" type="Label" parent="CanvasLayer/GameUI"]
+layout_mode = 0
+offset_left = 1062.0
+offset_top = 593.0
+offset_right = 1142.0
+offset_bottom = 633.0
+text = "Player 2: 3"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FirstPlayerLabel" type="Label" parent="CanvasLayer/GameUI"]
+layout_mode = 0
+offset_left = 520.0
+offset_top = 24.0
+offset_right = 633.0
+offset_bottom = 47.0
+
+[node name="CheatHintLabel" type="Label" parent="CanvasLayer/GameUI"]
+layout_mode = 0
+offset_left = 297.0
+offset_top = 36.0
+offset_right = 861.0
+offset_bottom = 68.0
+theme_override_font_sizes/font_size = 23
+text = "maybe... rock?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TurnStatusLabel" type="Label" parent="CanvasLayer/GameUI"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 488.0
+offset_top = 212.0
+offset_right = 626.0
+offset_bottom = 235.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Your Turn"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TimerLabel" type="Label" parent="CanvasLayer/GameUI"]
+layout_mode = 0
+offset_left = 512.0
+offset_top = 312.0
+offset_right = 642.0
+offset_bottom = 343.0
+theme_override_font_sizes/font_size = 22
+text = "Time Left:35"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HoverTimer" type="Timer" parent="CanvasLayer/GameUI"]
+
+[node name="SelectionLabel" type="Label" parent="CanvasLayer/GameUI"]
+layout_mode = 0
+offset_left = 483.0
+offset_top = 401.0
+offset_right = 791.0
+offset_bottom = 467.99994
+theme_override_font_sizes/font_size = 31
+text = "you Picked Rock!"
+
+[node name="LobbyUI" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Panel" type="Panel" parent="CanvasLayer/LobbyUI"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 366.0
+offset_top = 355.0
+offset_right = 748.0
+offset_bottom = 576.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="JoinButton" type="Button" parent="CanvasLayer/LobbyUI/Panel"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 157.0
+offset_right = 114.0
+offset_bottom = 207.0
+theme_override_font_sizes/font_size = 27
+text = "Join"
+
+[node name="HostButton" type="Button" parent="CanvasLayer/LobbyUI/Panel"]
+layout_mode = 0
+offset_left = 264.0
+offset_top = 156.0
+offset_right = 364.0
+offset_bottom = 206.0
+theme_override_font_sizes/font_size = 27
+text = "Host"
+
+[node name="IpLineEdit" type="LineEdit" parent="CanvasLayer/LobbyUI/Panel"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -132.0
+offset_top = -4.5
+offset_right = -14.0
+offset_bottom = 26.5
+grow_horizontal = 0
+grow_vertical = 2
+placeholder_text = "IP Address"
+
+[node name="PortLineEdit" type="LineEdit" parent="CanvasLayer/LobbyUI/Panel"]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 109.0
+offset_right = 144.0
+offset_bottom = 140.0
+placeholder_text = "Port Address"
+
+[node name="LobbyStatusLabel" type="Label" parent="CanvasLayer/LobbyUI/Panel"]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 6.0
+offset_right = 301.0
+offset_bottom = 52.0
+
+[node name="TurnTimer" type="Timer" parent="."]
+
+[node name="Table2" parent="." instance=ExtResource("3_fnw00")]
+transform = Transform3D(45, 0, 0, 0, 90, 0, 0, 0, 90, 6.07769, 10.531765, 0)
+
+[node name="Player1" parent="." instance=ExtResource("3_o8d2y")]
+transform = Transform3D(-1.5298986e-06, 0, 35, 0, 35, 0, -35, 0, -1.5298986e-06, -61, 0, 6.5)
+
+[node name="Player2" parent="." instance=ExtResource("3_o8d2y")]
+transform = Transform3D(-1.5298986e-06, 0, -35, 0, 35, 0, 35, 0, -1.5298986e-06, 73.96216, 0, 6.5)
+
+[node name="MusicPlayer" type="AudioStreamPlayer" parent="."]

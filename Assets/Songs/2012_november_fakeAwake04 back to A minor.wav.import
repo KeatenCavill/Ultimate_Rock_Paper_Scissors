@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bugjp2cs2jvn5"
+path="res://.godot/imported/2012_november_fakeAwake04 back to A minor.wav-61d2e4de7742e42fbc8cd5568380145f.sample"
+
+[deps]
+
+source_file="res://Assets/Songs/2012_november_fakeAwake04 back to A minor.wav"
+dest_files=["res://.godot/imported/2012_november_fakeAwake04 back to A minor.wav-61d2e4de7742e42fbc8cd5568380145f.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2
